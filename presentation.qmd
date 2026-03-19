@@ -1,0 +1,50 @@
+---
+title: "Presentation"
+format: html
+---
+
+## Abouts
+
+## Prelude
+
+```{r}
+#| output: false
+#| include: false
+library(terra)
+library(sf)
+library(ggplot2)
+library(dplyr)
+library(tidyterra)
+```
+
+## Data
+
+```{r}
+#| output: false
+urban_ott_boundary <- st_read("data/ottawa-boundary.geojson")
+urban_ottawa <- vect(urban_ott_boundary)
+```
+
+### Tree Inventory
+
+```{r}
+#| output: false
+tree_inventory <- st_read("data/tree-inventory.geojson") |>
+    vect() |>
+    mask(urban_ottawa) |>
+    select(c(DISRDCEN, SPECIES, DBH, PLNTDATE, REPLANT, TNOTES, TRUNCSTRCT, TREATMENT, TREATMENT_YEAR, PROGRAM)) 
+```
+
+```{r}
+tree_inventory |>
+    group_by(SPECIES) |>
+    summarise(count = n()) |>
+    arrange(desc(count)) |>
+    head(10)
+```
+
+### Heat
+
+```{r}
+1+1
+```

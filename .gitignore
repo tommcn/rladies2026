@@ -5,3 +5,7 @@
 
 data/*
 !data/.gitkeep
+download/.env
+
+presentation.html
+presentation_files
