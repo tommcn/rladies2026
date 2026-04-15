@@ -36,6 +36,8 @@ crds(tv[1,])
 tv <- tv |>
   select(c(DISRDCEN, SPECIES, DBH, PLNTDATE, REPLANT, TNOTES, TRUNCSTRCT, TREATMENT, TREATMENT_YEAR, PROGRAM))
 
+head(tv)
+
 ggplot() +
   geom_sf(data = v_ottawa, color = "blue", fill = NA, alpha = 1) +
   geom_spatvector(data = tv, color = "red", size = 0.5) +

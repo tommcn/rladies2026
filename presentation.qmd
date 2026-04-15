@@ -3,7 +3,7 @@ title: "Presentation"
 format: html
 ---
 
-## Abouts
+## About
 
 ## Prelude
 
@@ -19,32 +19,60 @@ library(tidyterra)
 
 ## Data
 
+First, download the urban boudary for Ottawa. Available from [Open Ottawa](https://open.ottawa.ca/datasets/8cdb5b8e38194bdeb9dc75ac4c15c8f0_13/explore?location=45.373500%2C-75.700400%2C2). Select the GeoJSON file for better results.
+
 ```{r}
 #| output: false
 urban_ott_boundary <- st_read("data/ottawa-boundary.geojson")
 urban_ottawa <- vect(urban_ott_boundary)
 ```
 
+
+### Temperature Data
+
+The temperature data comes from the [USGS Landsat 8](https://www.usgs.gov/landsat-missions/landsat-data-access) Surface Temperature data.
+
+This data is available [here](https://earthexplorer.usgs.gov/).
+
+1. Under search criteria, add the urban boundary to the GeoJSON or shapefile section. This will refine the search to our area of interest (Ottawa)
+2. Under cloud cover, I set a maximum of 10% to make sure the temperature value are as accurate as possible.
+3. Under data sets, select "Landsat > Landsat Collection 2 Level-1 > Landsat 8-9 OLI/TIRS C2 L1".
+4. Alternatively, the list of downloaded files in available in `data/results.csv`.
+
+The data is a 
+
+
 ### Tree Inventory
 
 ```{r}
 #| output: false
 tree_inventory <- st_read("data/tree-inventory.geojson") |>
-    vect() |>
-    mask(urban_ottawa) |>
-    select(c(DISRDCEN, SPECIES, DBH, PLNTDATE, REPLANT, TNOTES, TRUNCSTRCT, TREATMENT, TREATMENT_YEAR, PROGRAM)) 
+  vect() |>
+  mask(urban_ottawa) |>
+  select(c(
+    DISRDCEN,
+    SPECIES,
+    DBH,
+    PLNTDATE,
+    REPLANT,
+    TNOTES,
+    TRUNCSTRCT,
+    TREATMENT,
+    TREATMENT_YEAR,
+    PROGRAM
+  ))
 ```
 
 ```{r}
 tree_inventory |>
-    group_by(SPECIES) |>
-    summarise(count = n()) |>
-    arrange(desc(count)) |>
-    head(10)
+  group_by(SPECIES) |>
+  summarise(count = n()) |>
+  arrange(desc(count)) |>
+  head(10)
 ```
 
 ### Heat
 
 ```{r}
-1+1
+1 + 1
 ```

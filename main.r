@@ -26,6 +26,4 @@ ggplot(temp_df) +
   geom_raster(aes(x = x, y = y, fill = temperature_celsius)) +
   scale_fill_viridis_c()
 
-dir("data/downloads", pattern="*_MTL.txt", full.names = TRUE)
-
-
+dir("data/downloads", pattern = "*_MTL.txt", full.names = TRUE)

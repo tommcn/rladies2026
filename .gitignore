@@ -9,3 +9,5 @@ download/.env
 
 presentation.html
 presentation_files
+
+!data/results.csv
